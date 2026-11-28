@@ -1,6 +1,7 @@
 ![DownloadCount](https://img.shields.io/github/downloads/pahan3000/Darker-Helium/total.svg)
 # Darker Helium
 A darker variant of [Helium](https://github.com/darklinkpower/Helium), the Steam-inspired theme for [Playnite](https://github.com/JosefNemec/Playnite) Desktop Mode. 
+
 **Now the Oled version of the theme is available for download.**
 
 > **Credits:** Darker Helium is a fork of Helium by [darklinkpower](https://github.com/darklinkpower). All the original design and work belongs to him. This fork is based on Helium 1.71 and is not affiliated with or supported by the original author.
