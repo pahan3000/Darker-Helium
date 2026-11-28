@@ -21,12 +21,19 @@ Darker Helium has its own theme ID, so it installs alongside the original Helium
 
 
 ## Screenshots
-
+**STEAM-LIKE**
 ![Screenshot](https://raw.githubusercontent.com/pahan3000/Darker-Helium/master/screenshots/screenshot_01.webp)
 
 ![Screenshot](https://raw.githubusercontent.com/pahan3000/Darker-Helium/master/screenshots/screenshot_02.webp)
 
 ![Screenshot](https://raw.githubusercontent.com/pahan3000/Darker-Helium/master/screenshots/screenshot_03.webp)
+
+**OLED Pure Black version**
+![Screenshot](https://raw.githubusercontent.com/pahan3000/Darker-Helium/master/screenshots/oled_01.png)
+
+![Screenshot](https://raw.githubusercontent.com/pahan3000/Darker-Helium/master/screenshots/oled_02.png)
+
+![Screenshot](https://raw.githubusercontent.com/pahan3000/Darker-Helium/master/screenshots/oled_03.png)
 
 ## Building the theme
 The theme files live in the [`source`](source) folder. To package them into an installable `.pthm` file:
