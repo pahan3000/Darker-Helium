@@ -491,7 +491,6 @@
                                                             <DataTemplate DataType="{x:Type Link}">
                                                                 <Button Content="{Binding Name}"
                                                                         Style="{StaticResource PropertyItemLinkButton}"
-                                                                        ToolTip="{Binding Url}"
                                                                         Command="{Binding RelativeSource={RelativeSource AncestorType=ItemsControl}, Path=DataContext.OpenLinkCommand}"
                                                                         CommandParameter="{Binding}"/>
                                                             </DataTemplate>

@@ -838,7 +838,7 @@
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate>
                                                         <Button Content="{Binding Name}" Style="{StaticResource PropertyItemLinksPanelButton}"
-                                                            ToolTip="{Binding Url}" ToolTipService.InitialShowDelay="500" 
+                                                            ToolTipService.IsEnabled="False" 
                                                             Command="{Binding RelativeSource={RelativeSource AncestorType=Grid}, Path=DataContext.OpenLinkCommand}"
                                                             CommandParameter="{Binding}"/>
                                                     </DataTemplate>
