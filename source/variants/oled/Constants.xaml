@@ -278,9 +278,9 @@
     <SolidColorBrush x:Key="GroupCountBackgroundBrush" Color="#1f1f1f" />
     
     <LinearGradientBrush x:Key="GridItemBackgroundBrush" StartPoint="0.0, 0.0" EndPoint="1.0, 0.0" >
-        <GradientStop Color="#e6e6e6" Offset="0"/>
-        <GradientStop Color="#bdbdbd" Offset="0.5"/>
-        <GradientStop Color="#8c8c8c" Offset="1"/>
+        <GradientStop Color="#141414" Offset="0"/>
+        <GradientStop Color="#101010" Offset="0.5"/>
+        <GradientStop Color="#0a0a0a" Offset="1"/>
     </LinearGradientBrush>
     <SolidColorBrush x:Key="PanelSeparatorBrush" Color="{DynamicResource PanelSeparatorColor}" />
     <SolidColorBrush x:Key="WindowPanelSeparatorBrush" Color="{DynamicResource WindowPanelSeparatorColor}" />

@@ -7,3 +7,12 @@ Packages:
     Changelog:
       - 'Initial release'
       - 'Based on Helium 1.71 by darklinkpower'
+  - Version: 1.0.2
+    RequiredApiVersion: 2.8.0
+    ReleaseDate: 2026-12-28
+    PackageUrl: https://github.com/pahan3000/Darker-Helium/releases/download/1.0.2/Darker_Helium_1.0.2.pthm
+    Changelog:
+      - 'New gradient, progress bar and selection colors'
+      - 'OLED: blue Play button'
+      - 'Better readability of achievement rarity'
+      - 'Fixed OLED packaging keeping some base colors'

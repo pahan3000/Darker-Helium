@@ -155,8 +155,17 @@ try {
 
             # Variant overlay on top.
             if ($b.Overlay) {
-                $null = & robocopy $b.Overlay $Stage /E /NFL /NDL /NJH /NJS /NP
-                if ($LASTEXITCODE -ge 8) { throw "Could not apply variant '$label' (robocopy exit code $LASTEXITCODE)." }
+                # Always overwrite, one file at a time, then check each copy. (robocopy skips
+                # files whose size and date match, which left base colors in the variant.)
+                foreach ($f in Get-ChildItem -LiteralPath $b.Overlay -File -Recurse) {
+                    $rel = $f.FullName.Substring($b.Overlay.Length).TrimStart([char[]]@('\', '/'))
+                    $dest = Join-Path $Stage $rel
+                    New-Item -ItemType Directory -Path (Split-Path -Parent $dest) -Force | Out-Null
+                    Copy-Item -LiteralPath $f.FullName -Destination $dest -Force
+                    if ((Get-FileHash -LiteralPath $f.FullName).Hash -ne (Get-FileHash -LiteralPath $dest).Hash) {
+                        throw "Variant file was not applied: $rel"
+                    }
+                }
                 $n = (Get-ChildItem -LiteralPath $b.Overlay -File -Recurse).Count
                 Log ("Applied " + $n + " variant file(s) from " + $b.Overlay)
             }

@@ -1447,7 +1447,7 @@
                                                                                         </StackPanel.OpacityMask>
                                                                                         <ProgressBar x:Name="progressBar2" FontSize="10" Margin="0,0,0,5"
                                                                                                     Maximum="{PluginSettings Plugin=PlayniteAchievements, Path=Total, FallbackValue=0}" Value="{PluginSettings Plugin=PlayniteAchievements, Path=Unlocked, FallbackValue=0}" HorizontalAlignment="Center"
-                                                                                                    Background="#151619" Foreground="#2d73ff" Height="8" Style="{DynamicResource RoundedProgressBar}" 
+                                                                                                    Background="#2a2d33" Foreground="#2d73ff" Height="8" Style="{DynamicResource RoundedProgressBar}" 
                                                                                                     Width="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type StackPanel}}, Path=ActualWidth}" >
                                                                                         </ProgressBar>
                                                                                     </StackPanel>
@@ -1461,7 +1461,51 @@
                                                                 <Border Style="{DynamicResource OutlineBorderSidePanels}" />
                                                                 <Border Padding="10">
                                                                     <StackPanel>
-                                                                        <ContentControl x:Name="PlayniteAchievements_PluginCompactUnlocked" Margin="-10,0,5,10"/>
+                                                                        <ContentControl x:Name="PlayniteAchievements_PluginCompactUnlocked" ClipToBounds="True">
+                                                                            <ContentControl.Resources>
+                                                                                <!-- Rarity % overlay drawn by the plugin: uniform dark strip (no fill chunk) so the white text stays readable -->
+                                                                                <Style TargetType="{x:Type ProgressBar}">
+                                                                                    <Setter Property="Background" Value="#B3000000" />
+                                                                                    <Setter Property="Foreground" Value="Transparent" />
+                                                                                    <Setter Property="BorderThickness" Value="0" />
+                                                                                    <Setter Property="Template">
+                                                                                        <Setter.Value>
+                                                                                            <ControlTemplate TargetType="{x:Type ProgressBar}">
+                                                                                                <Grid SnapsToDevicePixels="True">
+                                                                                                    <Rectangle Fill="{TemplateBinding Background}" />
+                                                                                                    <Rectangle x:Name="PART_Track" />
+                                                                                                    <Decorator x:Name="PART_Indicator" HorizontalAlignment="Left">
+                                                                                                        <Rectangle Fill="{TemplateBinding Foreground}" />
+                                                                                                    </Decorator>
+                                                                                                </Grid>
+                                                                                            </ControlTemplate>
+                                                                                        </Setter.Value>
+                                                                                    </Setter>
+                                                                                </Style>
+                                                                                <Style TargetType="{x:Type Label}">
+                                                                                    <Setter Property="Foreground" Value="#FFFFFF" />
+                                                                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                                                                    <Setter Property="Padding" Value="0" />
+                                                                                    <Setter Property="Effect">
+                                                                                        <Setter.Value>
+                                                                                            <DropShadowEffect Color="Black" ShadowDepth="0" BlurRadius="3" Opacity="1" />
+                                                                                        </Setter.Value>
+                                                                                    </Setter>
+                                                                                </Style>
+                                                                            </ContentControl.Resources>
+                                                                            <!-- With exactly 1 unlocked achievement the plugin shows only the featured row, but still draws an empty icon strip under it and drops the left icon offset. Trim the strip and re-align the row with the progress bar. -->
+                                                                            <ContentControl.Style>
+                                                                                <Style TargetType="{x:Type ContentControl}">
+                                                                                    <Setter Property="Margin" Value="-10,0,5,10" />
+                                                                                    <Style.Triggers>
+                                                                                        <DataTrigger Binding="{PluginSettings Plugin=PlayniteAchievements, Path=Unlocked, FallbackValue='0'}" Value="1">
+                                                                                            <Setter Property="Margin" Value="0,0,0,2" />
+                                                                                            <Setter Property="MaxHeight" Value="52" />
+                                                                                        </DataTrigger>
+                                                                                    </Style.Triggers>
+                                                                                </Style>
+                                                                            </ContentControl.Style>
+                                                                        </ContentControl>
                                                                         <StackPanel>
                                                                             <StackPanel.Style>
                                                                                 <Style TargetType="StackPanel">
@@ -1489,7 +1533,39 @@
                                                                                         FontFamily="{DynamicResource FontFamily}"
                                                                                         Foreground="{DynamicResource TextBrushDarker}" 
                                                                                         Margin="2,0,0,5" />
-                                                                            <ContentControl x:Name="PlayniteAchievements_PluginCompactLocked" Margin="-10,0,5,0"/>
+                                                                            <ContentControl x:Name="PlayniteAchievements_PluginCompactLocked" Margin="-10,0,5,0">
+                                                                            <ContentControl.Resources>
+                                                                                <!-- Rarity % overlay drawn by the plugin: uniform dark strip (no fill chunk) so the white text stays readable -->
+                                                                                <Style TargetType="{x:Type ProgressBar}">
+                                                                                    <Setter Property="Background" Value="#B3000000" />
+                                                                                    <Setter Property="Foreground" Value="Transparent" />
+                                                                                    <Setter Property="BorderThickness" Value="0" />
+                                                                                    <Setter Property="Template">
+                                                                                        <Setter.Value>
+                                                                                            <ControlTemplate TargetType="{x:Type ProgressBar}">
+                                                                                                <Grid SnapsToDevicePixels="True">
+                                                                                                    <Rectangle Fill="{TemplateBinding Background}" />
+                                                                                                    <Rectangle x:Name="PART_Track" />
+                                                                                                    <Decorator x:Name="PART_Indicator" HorizontalAlignment="Left">
+                                                                                                        <Rectangle Fill="{TemplateBinding Foreground}" />
+                                                                                                    </Decorator>
+                                                                                                </Grid>
+                                                                                            </ControlTemplate>
+                                                                                        </Setter.Value>
+                                                                                    </Setter>
+                                                                                </Style>
+                                                                                <Style TargetType="{x:Type Label}">
+                                                                                    <Setter Property="Foreground" Value="#FFFFFF" />
+                                                                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                                                                    <Setter Property="Padding" Value="0" />
+                                                                                    <Setter Property="Effect">
+                                                                                        <Setter.Value>
+                                                                                            <DropShadowEffect Color="Black" ShadowDepth="0" BlurRadius="3" Opacity="1" />
+                                                                                        </Setter.Value>
+                                                                                    </Setter>
+                                                                                </Style>
+                                                                            </ContentControl.Resources>
+                                                                        </ContentControl>
                                                                         </StackPanel>
                                                                         <ContentControl x:Name="PlayniteAchievements_PluginButton" HorizontalAlignment="Right" Height="25" Margin="0,2,2,2" 
                                                                                             Visibility="{PluginSettings Plugin=PlayniteAchievements, Path=HasData, FallbackValue=Collapsed, Converter={StaticResource BooleanToVisibilityConverter}}">

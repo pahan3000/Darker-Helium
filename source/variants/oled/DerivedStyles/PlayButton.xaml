@@ -213,12 +213,12 @@
 
     <Style x:Key="ContextButtonBackgroundStyle" TargetType="Border">
         <Style.Resources>
-            <Color x:Key="BackgroundColor1">#4a4a4a</Color>
-            <Color x:Key="BackgroundColor2">#3c3c3c</Color>
-            <Color x:Key="BackgroundColor3">#2e2e2e</Color>
-            <Color x:Key="IsMouseOverBackgroundColor1">#5e5e5e</Color>
-            <Color x:Key="IsMouseOverBackgroundColor2">#505050</Color>
-            <Color x:Key="IsMouseOverBackgroundColor3">#424242</Color>
+            <Color x:Key="BackgroundColor1">#399AEC</Color>
+            <Color x:Key="BackgroundColor2">#2A71D8</Color>
+            <Color x:Key="BackgroundColor3">#235ECF</Color>
+            <Color x:Key="IsMouseOverBackgroundColor1">#47BDFE</Color>
+            <Color x:Key="IsMouseOverBackgroundColor2">#3794EA</Color>
+            <Color x:Key="IsMouseOverBackgroundColor3">#3081E0</Color>
         </Style.Resources>
         <Setter Property="Background">
             <Setter.Value>
@@ -329,10 +329,10 @@
 
     <Style x:Key="MoreActionsButtonBlueBackgroundStyle" TargetType="Border">
         <Style.Resources>
-            <Color x:Key="BackgroundColor1">#2e2e2e</Color>
-            <Color x:Key="BackgroundColor2">#2e2e2e</Color>
-            <Color x:Key="IsMouseOverBackgroundColor1">#5e5e5e</Color>
-            <Color x:Key="IsMouseOverBackgroundColor2">#505050</Color>
+            <Color x:Key="BackgroundColor1">#235ECF</Color>
+            <Color x:Key="BackgroundColor2">#235ECF</Color>
+            <Color x:Key="IsMouseOverBackgroundColor1">#47bfff</Color>
+            <Color x:Key="IsMouseOverBackgroundColor2">#3a9eee</Color>
         </Style.Resources>
         <Setter Property="Background">
             <Setter.Value>
